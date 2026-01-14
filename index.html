@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DEFI_SHELBS - Community Manager | Web3 Specialist</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a1628 0%, #1a2744 50%, #0a1628 100%);
+            color: #e0e6ed;
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(59, 130, 246, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(96, 165, 250, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .circuit-lines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.3;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .header {
+            text-align: left;
+            margin-bottom: 40px;
+            padding: 40px;
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+            position: relative;
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: 50px;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.2) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        h1 {
+            font-size: 3.5em;
+            color: #60a5fa;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+            text-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+        }
+
+        .subtitle {
+            font-size: 1.4em;
+            color: #93c5fd;
+            margin-bottom: 30px;
+        }
+
+        .contact-links {
+            display: grid;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 12px 20px;
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            background: rgba(59, 130, 246, 0.2);
+            border-color: #60a5fa;
+            transform: translateX(10px);
+        }
+
+        .contact-icon {
+            font-size: 1.5em;
+            color: #60a5fa;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .section {
+            background: rgba(15, 23, 42, 0.6);
+            padding: 30px;
+            border-radius: 10px;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            backdrop-filter: blur(10px);
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 1.8em;
+            color: #60a5fa;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(59, 130, 246, 0.5);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .job-title {
+            font-size: 1.4em;
+            color: #93c5fd;
+            margin-bottom: 5px;
+        }
+
+        .job-location {
+            color: #64748b;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+
+        .bullet-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .bullet-list li {
+            padding: 8px 0 8px 30px;
+            position: relative;
+            line-height: 1.6;
+        }
+
+        .bullet-list li::before {
+            content: '◆';
+            position: absolute;
+            left: 0;
+            color: #60a5fa;
+            font-size: 1.2em;
+        }
+
+        .skills-box {
+            background: rgba(30, 41, 59, 0.5);
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            margin-bottom: 20px;
+        }
+
+        .skills-category {
+            font-size: 1.3em;
+            color: #93c5fd;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .skill-item {
+            padding: 8px 0;
+            border-left: 2px solid #60a5fa;
+            padding-left: 15px;
+            margin: 8px 0;
+        }
+
+        .portfolio-box {
+            background: rgba(30, 41, 59, 0.8);
+            padding: 25px;
+            border-radius: 8px;
+            border: 2px solid #60a5fa;
+            text-align: center;
+        }
+
+        .portfolio-link {
+            display: inline-block;
+            color: #60a5fa;
+            text-decoration: none;
+            font-size: 1.2em;
+            padding: 15px 30px;
+            background: rgba(59, 130, 246, 0.2);
+            border-radius: 8px;
+            margin: 15px 0;
+            transition: all 0.3s ease;
+        }
+
+        .portfolio-link:hover {
+            background: rgba(59, 130, 246, 0.4);
+            transform: scale(1.05);
+        }
+
+        @media (max-width: 768px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+        }
+
+        .highlight {
+            color: #60a5fa;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <svg class="circuit-lines" xmlns="http://www.w3.org/2000/svg">
+        <line x1="0" y1="100" x2="300" y2="100" stroke="rgba(59, 130, 246, 0.3)" stroke-width="1"/>
+        <line x1="300" y1="100" x2="300" y2="300" stroke="rgba(59, 130, 246, 0.3)" stroke-width="1"/>
+        <circle cx="300" cy="100" r="3" fill="#60a5fa"/>
+        <line x1="100%" y1="200" x2="70%" y2="200" stroke="rgba(59, 130, 246, 0.3)" stroke-width="1"/>
+        <line x1="70%" y1="200" x2="70%" y2="400" stroke="rgba(59, 130, 246, 0.3)" stroke-width="1"/>
+    </svg>
+
+    <div class="container">
+        <div class="header">
+            <h1>DEFI_SHELBS</h1>
+            <div class="subtitle">Community Manager | Web3 Specialist</div>
+            
+            <div class="contact-links">
+                <div class="contact-item">
+                    <span class="contact-icon">📧</span>
+                    <strong>Contact via Telegram:</strong> <a href="https://t.me/shelbyproofofwork" style="color: #60a5fa; text-decoration: none;">https://t.me/shelbyproofofwork</a>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-icon">🐦</span>
+                    <strong>Twitter:</strong> <a href="https://twitter.com/Defi_shelbs" style="color: #60a5fa; text-decoration: none;">@Defi_shelbs</a>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-icon">🔗</span>
+                    <strong>Linktree:</strong> <a href="https://linktr.ee/Defi_shelby" style="color: #60a5fa; text-decoration: none;">https://linktr.ee/Defi_shelby</a>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-icon">💬</span>
+                    <strong>Discord:</strong> discordapp.com/users/1210709764246343713
+                </div>
+            </div>
+        </div>
+
+        <div class="content-grid">
+            <div class="left-column">
+                <div class="section">
+                    <h2 class="section-title">Professional Summary</h2>
+                    <p style="line-height: 1.8;">
+                        Experienced Web3 Community Manager with <span class="highlight">3+ years</span> of proven expertise in building, managing, and growing online communities in the cryptocurrency and blockchain space. Skilled in community engagement, moderation, and fostering positive environments for Web3 projects. Currently serving as Community Moderator for <span class="highlight">EasyDotFun</span>, a Hong Kong-based onchain trading platform startup.
+                    </p>
+                </div>
+
+                <div class="section">
+                    <h2 class="section-title">Professional Experience</h2>
+                    
+                    <div class="job-title">Community Moderator | EasyDotFun</div>
+                    <div class="job-location">Hong Kong, China | June 2024 - Present (7 months)</div>
+                    
+                    <ul class="bullet-list">
+                        <li>Actively manage and moderate community channels for an onchain trading platform startup</li>
+                        <li>Engage with community members daily to answer questions and provide support</li>
+                        <li>Help grow the platform's user base through consistent community engagement</li>
+                        <li>Monitor discussions and maintain positive community atmosphere</li>
+                        <li>Coordinate with the team to address user concerns and feedback</li>
+                    </ul>
+                </div>
+
+                <div class="section">
+                    <h2 class="section-title">Education</h2>
+                    <div class="job-title">Self-Taught Web3 Professional</div>
+                    <ul class="bullet-list">
+                        <li>Continuous learning in blockchain technology, cryptocurrency, and community management</li>
+                        <li>Active participation in Web3 communities since 2022</li>
+                        <li>Practical experience through hands-on community management roles</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="right-column">
+                <div class="section">
+                    <h2 class="section-title">💬 Skills</h2>
+                    
+                    <div class="skills-box">
+                        <div class="skills-category">Community Management</div>
+                        <div class="skill-item">Discord & Telegram moderation</div>
+                        <div class="skill-item">Community engagement and growth</div>
+                        <div class="skill-item">Conflict resolution</div>
+                        <div class="skill-item">User support and assistance</div>
+                    </div>
+
+                    <div class="skills-box">
+                        <div class="skills-category">Web3 Knowledge</div>
+                        <div class="skill-item">Cryptocurrency and blockchain fundamentals</div>
+                        <div class="skill-item">DeFi platforms and protocols</div>
+                        <div class="skill-item">NFT communities</div>
+                        <div class="skill-item">Onchain trading platforms</div>
+                    </div>
+
+                    <div class="skills-box">
+                        <div class="skills-category">Technical</div>
+                        <div class="skill-item">Discord administration</div>
+                        <div class="skill-item">Telegram group management</div>
+                        <div class="skill-item">Twitter/X community engagement</div>
+                        <div class="skill-item">Web3 social platforms</div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2 class="section-title">📱 Portfolio & Proof of Work</h2>
+                    <div class="portfolio-box">
+                        <p style="margin-bottom: 15px;">View my complete portfolio showcasing most of the Web3 projects I've worked with</p>
+                        <a href="https://t.me/shelbyproofofwork" class="portfolio-link" target="_blank">
+                            📲 Telegram Portfolio
+                        </a>
+                        <p style="margin-top: 15px; font-size: 0.9em; color: #94a3b8;">
+                            This portfolio demonstrates my experience in the Web3 space
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
